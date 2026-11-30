@@ -1,0 +1,32 @@
+# AbyssalReel Technical Bootstrap Configuration
+# Note: All gameplay values (Shop, Rarities, Fish Prices/Difficulty, Enchants)
+# are stored in the database and managed live in-game via /fa (Admin Panel).
+
+database:
+  # Supported types: SQLITE, MYSQL
+  type: SQLITE
+  sqlite-file: "abyssalreel.db"
+  mysql:
+    host: "127.0.0.1"
+    port: 3306
+    database: "abyssalreel"
+    username: "root"
+    password: ""
+    use-ssl: false
+    pool-size: 10
+  # Interval in seconds for periodic buffered async database saves
+  flush-interval-seconds: 30
+
+compatibility:
+  # Treat players with a Floodgate prefix (e.g. '.') as Bedrock if Floodgate API is absent
+  bedrock-prefix-fallback: "."
+
+anti-exploit:
+  # Maximum consecutive catches in the same block spot before AFK check triggers
+  max-same-spot-catches: 12
+  # Radius in blocks considered the "same spot"
+  same-spot-radius: 1.5
+  # Cooldown in milliseconds between casts
+  cast-cooldown-ms: 400
+
+debug: false

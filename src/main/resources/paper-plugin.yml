@@ -1,0 +1,21 @@
+name: AbyssalReel
+version: '${version}'
+main: com.abyssalreel.core.AbyssalReelPlugin
+description: '${description}'
+api-version: '1.21'
+authors:
+  - AbyssalReel
+dependencies:
+  server:
+    LuckPerms:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    floodgate:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
