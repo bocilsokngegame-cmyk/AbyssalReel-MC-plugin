@@ -453,6 +453,9 @@ public final class FishAdminCommand implements BasicCommand {
 
     @Override
     public @NotNull Collection<String> suggest(@NotNull CommandSourceStack source, @NotNull String[] args) {
+        if (!hasAnyAdminPerm(source.getSender())) {
+            return List.of();
+        }
         if (args.length == 1) {
             return filter(args[0], List.of("menu", "shop", "rarity", "fish", "enchants", "token", "give", "spawnmythical"));
         }

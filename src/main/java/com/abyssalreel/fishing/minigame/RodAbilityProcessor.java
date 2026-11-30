@@ -66,7 +66,7 @@ public final class RodAbilityProcessor {
                     session.fishAI().freezeFor(7); // 0.7s
                     session.setStatusTag("Frostbite!", 10);
                     effectEngine.playEffect(fxLoc, FishEffectType.FROST_CRYSTAL, Color.AQUA);
-                    player.playSound(player.getLocation(), Sound.BLOCK_GLASS_CHIME, 0.7f, 1.4f);
+                    player.playSound(player.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.7f, 1.5f);
                 }
             }
             case SUGAR_RUSH -> {

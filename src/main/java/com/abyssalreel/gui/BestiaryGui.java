@@ -120,14 +120,19 @@ public final class BestiaryGui extends AbyssalGuiHolder {
 
     @Override
     public void onClick(InventoryClickEvent event) {
+        boolean isPageArrow = event.getCurrentItem() != null && event.getCurrentItem().getType() == Material.PAPER;
         switch (event.getRawSlot()) {
             case 45 -> guiManager.openMainMenu(player);
             case 48 -> {
-                if (page > 0) {
+                if (page > 0 && isPageArrow) {
                     guiManager.openBestiary(player, page - 1);
                 }
             }
-            case 50 -> guiManager.openBestiary(player, page + 1);
+            case 50 -> {
+                if (isPageArrow) {
+                    guiManager.openBestiary(player, page + 1);
+                }
+            }
             default -> { }
         }
     }

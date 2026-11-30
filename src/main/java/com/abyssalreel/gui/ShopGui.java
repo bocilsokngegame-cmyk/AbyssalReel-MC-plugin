@@ -158,11 +158,15 @@ public final class ShopGui extends AbyssalGuiHolder {
             case 5 -> guiManager.openShop(player, ShopItemType.CUSTOM, 0);
             case 45 -> guiManager.openMainMenu(player);
             case 48 -> {
-                if (page > 0) {
+                if (page > 0 && event.getCurrentItem() != null && event.getCurrentItem().getType() == Material.PAPER) {
                     guiManager.openShop(player, filter, page - 1);
                 }
             }
-            case 50 -> guiManager.openShop(player, filter, page + 1);
+            case 50 -> {
+                if (event.getCurrentItem() != null && event.getCurrentItem().getType() == Material.PAPER) {
+                    guiManager.openShop(player, filter, page + 1);
+                }
+            }
             default -> {
                 ShopItem clicked = slotMap.get(raw);
                 if (clicked == null) {

@@ -309,11 +309,11 @@ public final class AdminMenuGui extends AbyssalGuiHolder {
             }
             return;
         }
-        if (raw == 48 && page > 0) {
+        if (raw == 48 && page > 0 && isPageButton(event)) {
             guiManager.openAdminMenu(player, view, page - 1);
             return;
         }
-        if (raw == 50) {
+        if (raw == 50 && isPageButton(event)) {
             guiManager.openAdminMenu(player, view, page + 1);
             return;
         }
@@ -416,6 +416,10 @@ public final class AdminMenuGui extends AbyssalGuiHolder {
             bossManager.spawnPreview(player, boss.fishId());
             player.sendMessage(Component.text("Spawned 10s 3D preview of " + boss.displayName() + "!", NamedTextColor.GOLD));
         }
+    }
+
+    private static boolean isPageButton(InventoryClickEvent event) {
+        return event.getCurrentItem() != null && event.getCurrentItem().getType() == Material.PAPER;
     }
 
     private boolean hasPerm(String node) {
