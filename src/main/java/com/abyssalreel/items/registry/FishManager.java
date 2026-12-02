@@ -145,7 +145,7 @@ public final class FishManager {
                 "Unpredictable predator firing periodic [!] danger zones."));
 
         // 5. Legendary (Yellow, ~0.85% base, Min Rod: EPIC, Progress Speed: -55% to -70%)
-        FishEffectProfile legendaryFx = FishEffectProfile.legendary(FishEffectType.GOLDEN_FIREWORK, Color.GOLD);
+        FishEffectProfile legendaryFx = FishEffectProfile.legendary(FishEffectType.GOLDEN_FIREWORK, Color.fromRGB(0xFFD700));
         register(new FishModel("halonso_fish", "Halonso Fish", RarityTier.LEGENDARY, 4_500L,
                 18.0, 48.0, -0.55, 0.82, FishMovementPattern.ZIG_ZAG, RarityTier.EPIC,
                 legendaryFx, false, false, 0.25, Material.TROPICAL_FISH,
