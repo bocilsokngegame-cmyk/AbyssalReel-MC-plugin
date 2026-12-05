@@ -23,7 +23,7 @@ public final class HorizontalPhysicsEngine {
     private static final double MAX_BAR_WIDTH = 42.0;
 
     private static final double BASE_GAIN_PER_UPDATE = 1.65;
-    private static final double MIN_GAIN_PER_UPDATE = 0.25;
+    private static final double MIN_GAIN_PER_UPDATE = 0.35;
     private static final double BASE_DECAY_PER_UPDATE = 0.85;
 
     private final PlayerControlManager controlManager;
@@ -73,7 +73,7 @@ public final class HorizontalPhysicsEngine {
 
         double bonus = 0.0;
         if (bait != null) {
-            bonus += bait.progressSpeedBonus();
+            bonus += bait.progressSpeedBonus() / 100.0;
         }
         if (rod.abilityType() == RodAbilityType.SCORCHING_LINE) {
             bonus += 0.10;

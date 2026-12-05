@@ -94,7 +94,7 @@ public final class MythicalBossRig {
             }
         }
 
-        double yawRad = Math.toRadians(-lookYaw);
+        double yawRad = Math.toRadians(lookYaw);
         float cos = (float) Math.cos(yawRad);
         float sin = (float) Math.sin(yawRad);
 
@@ -258,6 +258,7 @@ public final class MythicalBossRig {
             entity.setGravity(false);
             entity.setInvulnerable(true);
             entity.setViewRange(1.0f);
+            entity.setTeleportDuration(2);
             if (bright) {
                 entity.setBrightness(new Display.Brightness(15, 15));
             }
@@ -272,6 +273,7 @@ public final class MythicalBossRig {
             entity.setGravity(false);
             entity.setInvulnerable(true);
             entity.setViewRange(1.0f);
+            entity.setTeleportDuration(2);
         });
         parts.add(new RigPart(id, offset, scale, role, phase));
     }

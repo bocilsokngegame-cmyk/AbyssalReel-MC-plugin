@@ -19,6 +19,7 @@ public final class PlayerProfile {
     private int equippedBaitAmount;
     private volatile long updatedAt;
     private final AtomicBoolean dirty = new AtomicBoolean(false);
+    private final AtomicBoolean newlyCreated = new AtomicBoolean(false);
 
     public PlayerProfile(
             UUID uuid,
@@ -57,8 +58,13 @@ public final class PlayerProfile {
                 0,
                 System.currentTimeMillis()
         );
+        profile.newlyCreated.set(true);
         profile.markDirty();
         return profile;
+    }
+
+    public boolean consumeNewlyCreated() {
+        return newlyCreated.compareAndSet(true, false);
     }
 
     public UUID uuid() {

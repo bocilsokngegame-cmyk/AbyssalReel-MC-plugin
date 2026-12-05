@@ -87,6 +87,10 @@ public final class FishCommand implements BasicCommand {
                         .append(Component.text(TokenManager.format(tokens), NamedTextColor.GOLD, TextDecoration.BOLD)));
             }
             case "starter" -> {
+                if (hasAnyAbyssalRod(player)) {
+                    player.sendMessage(Component.text("You already carry an AbyssalReel rod in your inventory!", NamedTextColor.RED));
+                    return;
+                }
                 player.getInventory().addItem(itemFactory.createRod(rodManager.getStarterRod()));
                 player.sendMessage(Component.text("Claimed Starter ", NamedTextColor.GREEN)
                         .append(Component.text("Wood Rod", NamedTextColor.GRAY, TextDecoration.BOLD)));
@@ -146,6 +150,15 @@ public final class FishCommand implements BasicCommand {
             }
         }
         return List.of();
+    }
+
+    private boolean hasAnyAbyssalRod(Player player) {
+        for (var stack : player.getInventory().getContents()) {
+            if (itemFactory.isAbyssalRod(stack)) {
+                return true;
+            }
+        }
+        return itemFactory.isAbyssalRod(player.getInventory().getItemInOffHand());
     }
 
     private static List<String> filterPrefix(String arg, List<String> options) {

@@ -154,7 +154,7 @@ public final class AbyssalReelPlugin extends JavaPlugin {
         services.register(GuiManager.class, guiManager);
 
         getServer().getPluginManager().registerEvents(
-                new PlayerLifecycleListener(getLogger(), playerRepository, journalRepository, shopRepository),
+                new PlayerLifecycleListener(getLogger(), playerRepository, journalRepository, shopRepository, hooks.floodgate()),
                 this
         );
         getServer().getPluginManager().registerEvents(effectEngine, this);

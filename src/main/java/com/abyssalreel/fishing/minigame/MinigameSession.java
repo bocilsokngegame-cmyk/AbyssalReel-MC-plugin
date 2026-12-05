@@ -45,6 +45,7 @@ public final class MinigameSession {
     private int insideBarStreak;
     private boolean wasInsideBarLastUpdate;
     private int hazardCooldownUpdates;
+    private int soulHarvestCooldownUpdates;
     private boolean doubleCatchTriggered;
     private boolean ended;
     private String activeStatusTag;
@@ -163,6 +164,17 @@ public final class MinigameSession {
         if (statusTagUpdates > 0) {
             statusTagUpdates--;
         }
+        if (soulHarvestCooldownUpdates > 0) {
+            soulHarvestCooldownUpdates--;
+        }
+    }
+
+    public boolean tryConsumeSoulHarvestCooldown(int cooldownUpdates) {
+        if (soulHarvestCooldownUpdates > 0) {
+            return false;
+        }
+        this.soulHarvestCooldownUpdates = cooldownUpdates;
+        return true;
     }
 
     public void spawnHazard(double centerPos) {

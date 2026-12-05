@@ -47,7 +47,7 @@ public final class MinigameHudRenderer {
             HazardZone hazard = findHazardAt(session, i);
 
             if (isFish) {
-                String glyph = bedrock ? ">" : "\uD83D\uDC1F"; // 🐟
+                String glyph = bedrock ? ">" : "\u25C6"; // ◆ crisp BMP glyph in default Minecraft font
                 NamedTextColor fishColor = inside ? NamedTextColor.GOLD : NamedTextColor.AQUA;
                 builder.append(Component.text(glyph, fishColor, TextDecoration.BOLD));
             } else if (hazard != null && (hazard.isDetonated() || hazard.isFlashVisible())) {

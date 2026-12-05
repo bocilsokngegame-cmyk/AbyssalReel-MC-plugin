@@ -279,9 +279,12 @@ public final class MinigameSessionManager implements AutoCloseable {
         if (!session.markEnded()) {
             return;
         }
+        Player player = session.player();
+        Location fxLoc = session.hook() != null && session.hook().isValid()
+                ? session.hook().getLocation().clone()
+                : player.getLocation().add(0, 1.0, 0);
         cleanupSessionVisuals(session);
 
-        Player player = session.player();
         RolledCatch caught = session.rolledCatch();
         FishModel fish = caught.fish();
 
@@ -311,9 +314,6 @@ public final class MinigameSessionManager implements AutoCloseable {
             }
         }
 
-        Location fxLoc = session.hook() != null && session.hook().isValid()
-                ? session.hook().getLocation()
-                : player.getLocation().add(0, 1.0, 0);
         effectEngine.playCatchEffects(player, fxLoc, fish.effectProfile());
 
         player.sendActionBar(Component.text("CAUGHT! ", NamedTextColor.GREEN, TextDecoration.BOLD)

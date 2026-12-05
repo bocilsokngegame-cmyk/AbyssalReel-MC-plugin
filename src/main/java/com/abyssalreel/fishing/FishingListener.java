@@ -132,6 +132,10 @@ public final class FishingListener implements Listener {
     }
 
     private void handleBite(PlayerFishEvent event, Player player, ItemStack rodItem, RodModel rod) {
+        if (sessionManager.hasActiveSession(player.getUniqueId())) {
+            event.setCancelled(true);
+            return;
+        }
         BaitModel consumedBait = baitManager.consumeBaitOnRod(rodItem, keys).orElse(null);
         if (consumedBait != null) {
             itemFactory.refreshRodLore(rodItem);
@@ -166,6 +170,21 @@ public final class FishingListener implements Listener {
             }
             event.setExpToDrop(0);
             sessionManager.startSession(player, biteOpt.get());
+            return;
+        }
+
+        if (event.getState() == PlayerFishEvent.State.CAUGHT_FISH) {
+            event.setCancelled(true);
+            if (event.getCaught() != null) {
+                event.getCaught().remove();
+            }
+            event.setExpToDrop(0);
+            if (event.getHook().isValid()) {
+                event.getHook().remove();
+            }
+            if (sessionManager.hasExpiredBite(player.getUniqueId())) {
+                player.sendActionBar(Component.text("Terlambat! Ikan kabur.", NamedTextColor.RED));
+            }
             return;
         }
 

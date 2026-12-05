@@ -4,6 +4,7 @@ import com.abyssalreel.database.model.BestiaryEntry;
 import com.abyssalreel.database.repository.JournalRepository;
 import com.abyssalreel.economy.TokenManager;
 import com.abyssalreel.items.model.FishModel;
+import com.abyssalreel.items.model.RarityTier;
 import com.abyssalreel.items.registry.FishManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -94,12 +95,13 @@ public final class BestiaryGui extends AbyssalGuiHolder {
                         )
                 ));
             } else {
+                RarityTier effectiveMinRod = fishManager.getEffectiveMinRodTier(fish.rarity());
                 inv.setItem(slot, GuiUtils.button(
                         Material.GRAY_DYE,
                         Component.text("??? (" + fish.rarity().displayName() + ")", NamedTextColor.DARK_GRAY, TextDecoration.BOLD),
                         List.of(
                                 Component.text("Min Rod Tier: ", NamedTextColor.GRAY)
-                                        .append(Component.text(fish.minRodTier().displayName(), fish.minRodTier().color())),
+                                        .append(Component.text(effectiveMinRod.displayName(), effectiveMinRod.color())),
                                 Component.text("Catch this species to unlock its entry.", NamedTextColor.DARK_GRAY)
                         )
                 ));

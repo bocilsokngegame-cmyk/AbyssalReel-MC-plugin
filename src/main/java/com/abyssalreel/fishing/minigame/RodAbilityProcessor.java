@@ -81,9 +81,7 @@ public final class RodAbilityProcessor {
                     session.addProgress(5.0);
                     session.fishAI().freezeFor(5); // 0.5s stun
                     session.setStatusTag("Volt Slash +5%", 10);
-                    if (fxLoc.getWorld() != null) {
-                        fxLoc.getWorld().strikeLightningEffect(fxLoc);
-                    }
+                    effectEngine.playEffect(fxLoc, FishEffectType.ABYSSAL_THUNDER, Color.YELLOW);
                     player.playSound(player.getLocation(), Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.45f, 1.5f);
                 }
             }
@@ -96,7 +94,8 @@ public final class RodAbilityProcessor {
                 }
             }
             case SOUL_HARVEST -> {
-                if (inside && !session.wasInsideBarLastUpdate() && update > 2) {
+                if (inside && !session.wasInsideBarLastUpdate() && update > 2
+                        && session.tryConsumeSoulHarvestCooldown(25)) {
                     session.addProgress(6.0);
                     session.setStatusTag("Soul Harvest +6%", 10);
                     player.playSound(player.getLocation(), Sound.PARTICLE_SOUL_ESCAPE, 0.8f, 1.2f);

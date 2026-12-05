@@ -61,10 +61,7 @@ public final class LootTableEngine {
         double totalLuck = computeEffectiveLuck(rod, bait, enchants, world);
         RarityTier rolledRarity = rollRarity(rod, bait, totalLuck);
 
-        List<FishModel> candidates = fishManager.getFishByRarity(rolledRarity).stream()
-                .filter(fish -> rod.tier().isAtLeast(fish.minRodTier()))
-                .toList();
-
+        List<FishModel> candidates = fishManager.getFishByRarity(rolledRarity);
         if (candidates.isEmpty()) {
             candidates = fishManager.getFishByRarity(RarityTier.ORDINARY);
         }
@@ -85,9 +82,7 @@ public final class LootTableEngine {
             if (!rod.tier().isAtLeast(minRodTier)) {
                 continue;
             }
-            boolean hasEligibleFish = fishManager.getFishByRarity(rarity).stream()
-                    .anyMatch(f -> rod.tier().isAtLeast(f.minRodTier()));
-            if (!hasEligibleFish) {
+            if (fishManager.getFishByRarity(rarity).isEmpty()) {
                 continue;
             }
 

@@ -16,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class PlayerControlManager {
 
-    private static final long HOLD_WINDOW_MS = 230L; // ~4.6 ticks smooth cadence for Bedrock & Java interact hold
+    private static final long HOLD_WINDOW_MS = 320L; // Smooth hold tolerance above Java's 200ms interact cadence
 
     private final PlayerRepository playerRepository;
     private final FloodgateHook floodgateHook;

@@ -30,14 +30,12 @@ public final class DatabaseManager implements AutoCloseable {
         this.logger = logger;
         this.settings = settings;
         this.dataFolder = dataFolder;
-        this.dbExecutor = Executors.newFixedThreadPool(
-                settings.databaseType() == DatabaseType.SQLITE ? 2 : 4,
-                r -> {
-                    Thread t = new Thread(r, "AbyssalReel-DB");
-                    t.setDaemon(true);
-                    return t;
-                }
-        );
+        // Single-threaded FIFO executor prevents out-of-order async flushes and quit/rejoin races
+        this.dbExecutor = Executors.newSingleThreadExecutor(r -> {
+            Thread t = new Thread(r, "AbyssalReel-DB");
+            t.setDaemon(true);
+            return t;
+        });
     }
 
     public void initialize() throws SQLException {
@@ -71,6 +69,7 @@ public final class DatabaseManager implements AutoCloseable {
             config.setMaximumPoolSize(1);
             config.setMinimumIdle(1);
             config.setConnectionTimeout(10_000L);
+            config.setConnectionInitSql("PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;");
         }
 
         this.dataSource = new HikariDataSource(config);

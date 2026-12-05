@@ -60,6 +60,7 @@ public final class ShopManager {
         long now = System.currentTimeMillis();
 
         for (RodModel rod : rodManager.getAllRods()) {
+            int limit = rod.tokenPrice() == 0L ? 1 : -1;
             shopRepository.upsertItemAsync(new ShopItemRecord(
                     "rod_" + rod.id(),
                     ShopItemType.ROD,
@@ -68,7 +69,7 @@ public final class ShopManager {
                     rod.tokenPrice(),
                     -1,
                     -1,
-                    -1,
+                    limit,
                     0L,
                     now,
                     true
